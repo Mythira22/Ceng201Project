@@ -49,7 +49,7 @@ public class Main {
         queue.enqueue(new RegistrationRequest(101,"PHY101 ",System.currentTimeMillis()));
         queue.enqueue(new RegistrationRequest(101,"MAT101 ",System.currentTimeMillis()));
         queue.enqueue(new RegistrationRequest(102,"PHY101 ",System.currentTimeMillis()));
-        queue.enqueue(new RegistrationRequest(102,"MAT101 ",System.currentTimeMillis()));
+        queue.enqueue(new RegistrationRequest(102,"MAT102 ",System.currentTimeMillis()));
         queue.enqueue(new RegistrationRequest(103,"CHEM101",System.currentTimeMillis()));
         queue.enqueue(new RegistrationRequest(103,"MAT101 ",System.currentTimeMillis()));
         queue.enqueue(new RegistrationRequest(104,"SENG101",System.currentTimeMillis()));
@@ -69,6 +69,39 @@ public class Main {
         //After the dequeues
         System.out.println("-----Remaining Queue ----- (Queue Size: " + queue.size() +")");
         queue.printQueue();
+
+        //Course Dropping Test
+        System.out.println("");
+        System.out.println("-----Course Drop Area-----");
+        System.out.println("");
+
+        DropStack stack = new DropStack();
+         //5 records for course drop
+        stack.push(new DropRecord(101,"PHY101 ",System.currentTimeMillis()));
+        stack.push(new DropRecord(101,"MAT101 ",System.currentTimeMillis()));
+        stack.push(new DropRecord(102,"MAT102 ",System.currentTimeMillis()));
+        stack.push(new DropRecord(103,"CHEM101",System.currentTimeMillis()));
+        stack.push(new DropRecord(104,"Seng101",System.currentTimeMillis()));
+
+        //Stack after course drops
+        System.out.println("---Initial Drop Stack ---");
+        stack.printStack();
+        System.out.println("");
+
+        //Latest course picked
+        System.out.println("Most recent drop: " + stack.peek());
+        System.out.println("");
+
+        //Popping 2 records
+        System.out.println("-----Popping 2 Records-----");
+        System.out.println("Popped : " + stack.pop());
+        System.out.println("Popped : " + stack.pop());
+        System.out.println("");
+
+        //Final stack after popping
+        System.out.println("---Final Drop Stack---");
+        stack.printStack();
+
 
     }
 
