@@ -6,7 +6,7 @@ public class Student {
     double Gpa;
     int CompletedCredits;
 
-    public Student(int student_id, String student_name, String student_department, double Gpa) {
+    public Student(int student_id, String student_name, String student_department, double Gpa, int CompletedCredits) {
         this.student_id = student_id;
         this.student_name = student_name;
         this.student_department = student_department;

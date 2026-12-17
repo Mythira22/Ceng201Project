@@ -74,4 +74,55 @@ public class StudentList {
             current = current.next;
         }
      }
+     //Getmiddle methods constructor
+    private Node getMiddle(Node head) {
+        if (head == null || head.next == null) {
+            return head;
+        }
+        Node slow = head;
+        Node fast = head.next;
+        while (fast.next != null && fast.next.next != null) {
+            slow = slow.next;
+            fast = fast.next.next;
+        }
+        return slow;
+    }
+
+     //Sorting Method(Merge Sort (Always gives the best in every scenario))
+    public void sortByGPA() {
+        head = mergeSort(head);
+    }
+    private Node mergeSort(Node head) {
+        if (head == null || head.next == null) {
+            return head;
+        }
+        Node mid = getMiddle(head);
+        Node nextOfMiddle = mid.next;
+        mid.next = null;
+
+        Node left = mergeSort(head);
+        Node right = mergeSort(nextOfMiddle);
+        return sortedMerge(left , right);
+    }
+
+    //SortedMerge methods constructor
+    private Node sortedMerge(Node left, Node right) {
+        if (left == null) {
+            return right;
+        }
+        if (right == null) {
+            return left;
+        }
+        Node result;
+        if (left.data.Gpa < right.data.Gpa) {
+            result = left;
+            result.next = sortedMerge(left.next, right);
+        }else {
+            result = right;
+            result.next = sortedMerge(left, right.next);
+        }
+        return result;
+    }
+
+
 }

@@ -1,14 +1,12 @@
-import org.w3c.dom.Node;
-
 public class Main {
     public static void main(String[] args) {
         StudentList studentList = new StudentList();
 
-        studentList.addStudent(new Student(101, "Hal Jordan", "Pilotage", 0.7));
-        studentList.addStudent(new Student(102, "John Stewart", "Architecture", 3.4));
-        studentList.addStudent(new Student(103, "Guy Gardner", "P.E", 1.3));
-        studentList.addStudent(new Student(104, "Bruce Wayne", "Software Eng.", 4.0));
-        studentList.addStudent(new Student(105, "Richard Grayson", "P.E", 2.8));
+        studentList.addStudent(new Student(101, "Hal Jordan", "Pilotage", 0.7,32));
+        studentList.addStudent(new Student(102, "John Stewart", "Architecture", 3.4,30));
+        studentList.addStudent(new Student(103, "Guy Gardner", "P.E", 1.3,45));
+        studentList.addStudent(new Student(104, "Bruce Wayne", "Software Eng.", 4.0,47));
+        studentList.addStudent(new Student(105, "Richard Grayson", "P.E", 2.8,50));
 
         //Prints the output before any changes
         System.out.println("-----Student List (First)-----");
