@@ -18,7 +18,7 @@ public class RegistrationQueue {
         this.count = 0;
     }
 
-    //constructor for enqueue to make a request
+    //constructor for enqueue to make a request (O(1))
     public void enqueue(RegistrationRequest request) {
         Node newNode = new Node(request);
         if (rear == null) {
@@ -30,7 +30,7 @@ public class RegistrationQueue {
         count++;
     }
 
-    //dequeue methods constructor
+    //dequeue methods constructor (O(1))
     public RegistrationRequest dequeue() {
         if (head == null) {
             System.out.println("Queue is empty");
@@ -45,10 +45,11 @@ public class RegistrationQueue {
         count--;
         return removedData;
     }
-    //size method
+    //size method (O(1))
     public int  size() {
         return count;
     }
+    //O(n)
     public void printQueue() {
         if (head == null) {
             System.out.println("Queue is empty");

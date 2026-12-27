@@ -8,23 +8,23 @@ public class UniversitySystem {
         this.registrationQueue = new RegistrationQueue();
         this.dropStack = new DropStack();
     }
-
+    //O(n)
     public void addStudent(Student student) {
         studentList.addStudent(student);
     }
-
+    //O(1)
     public void addRegistrationRequest(RegistrationRequest registrationRequest) {
         registrationQueue.enqueue(registrationRequest);
     }
-
+    //O(1)
     public void addDropRecord(DropRecord record) {
         dropStack.push(record);
     }
-
+    //O(n Log n)
     public void sortStudentsByGpa(){
         studentList.sortByGPA();
     }
-
+    //O(n)
     public void processRegistrationRequest() {
         RegistrationRequest register = registrationQueue.dequeue();
         if (register == null) {
@@ -39,25 +39,27 @@ public class UniversitySystem {
             System.out.println("Warning! ID: " + register.StudentID + " not found in " + register.CourseCode);
         }
     }
-    //Linked List Printing
+    //Linked List Printing (O(n))
     public void printStudents(){
         System.out.println("---Registered Students---");
         studentList.printList();
     }
-    //Queue Printing
+    //Queue Printing (O(n))
     public void printRegistrationQueue(){
         System.out.println("---Pending Course Requests---");
         registrationQueue.printQueue();
     }
-    //Stack printing
+    //Stack printing (O(n))
     public void printDropStack(){
         System.out.println("---Course Drops---");
         dropStack.printStack();
     }
+    //Gpa Printing (O(n log n))
     public void printSortedGpa(){
         System.out.println("---Sorted Gpa---");
         studentList.sortByGPA();
     }
+    //Prints all system (O(n + q + s) n = Students ,q registers ,s drop registers)
     public void printSystemState(){
         System.out.println("========== System State ==========");
         System.out.println("");

@@ -15,11 +15,13 @@ public class DropStack {
         this.head = null;
     }
     //Push methods constructor
+    //O(1)
     public void push(DropRecord data) {
         Node newNode = new Node(data);
         newNode.next = head;
         head = newNode;
     }
+    //O(1)
     public DropRecord pop() {
         if (head == null) {
             System.out.println("Stack is empty.Nothing to pop");
@@ -29,14 +31,15 @@ public class DropStack {
         head = head.next;
         return poppedData;
     }
-    //Lets you see the top node without popping the node
+    //Lets you see the top node without popping the node (O(1))
     public DropRecord peek() {
         if (head == null) {
             System.out.println("Stack is empty.Nothing to peek");
+            return null;
         }
         return head.data;
     }
-    //Print Stack Method (Prints all nodes from top to bottom)
+    //Print Stack Method (Prints all nodes from top to bottom (O(n))
     public void printStack() {
         if (head == null) {
             System.out.println("Stack is empty.");
